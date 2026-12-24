@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Plano</title>
+<style>
+  :root { --bg:#f4f5f7; --fg:#1b1f24; --card:#fff; --line:#d0d5dc; --accent:#2563eb; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#14171b; --fg:#e6e8eb; --card:#1d2227; --line:#343b44; --accent:#6ea0ff; }
+  }
+  html, body { margin:0; height:100%; background:var(--bg); color:var(--fg); font:16px/1.4 system-ui, sans-serif; }
+  #gate { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; padding:16px; }
+  #gate form { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:20px; width:100%; max-width:340px; display:grid; gap:12px; }
+  input, button { font:inherit; padding:10px 12px; border-radius:8px; border:1px solid var(--line); background:var(--bg); color:var(--fg); }
+  button { cursor:pointer; background:var(--accent); color:#fff; border-color:transparent; }
+  #err { color:#d33; min-height:1.4em; font-size:14px; }
+  #app { display:none; position:fixed; inset:0; }
+  canvas { display:block; width:100%; height:100%; }
+  #bar { position:fixed; top:12px; left:12px; display:flex; gap:8px; }
+  #bar button { background:var(--card); color:var(--fg); border:1px solid var(--line); }
+  #bar { flex-wrap:wrap; max-width:calc(100% - 24px); }
+  #bar button[aria-pressed=false] { opacity:.5; text-decoration:line-through; }
+  #ver { position:fixed; top:12px; right:12px; display:flex; border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+  #ver button { border:0; border-radius:0; background:var(--card); color:var(--fg); }
+  #ver button + button { border-left:1px solid var(--line); }
+  #ver button[aria-pressed=true] { background:var(--accent); color:#fff; }
+  #verinfo { position:fixed; top:60px; right:12px; max-width:min(360px, calc(100% - 24px)); background:var(--card); border:1px solid var(--line); border-radius:8px; padding:8px 10px; font-size:13px; display:none; }
+  @media (max-width: 640px) { #ver { top:auto; bottom:52px; right:12px; } #verinfo { top:auto; bottom:100px; } }
+  #tip { position:fixed; bottom:12px; left:12px; background:var(--card); border:1px solid var(--line); border-radius:8px; padding:6px 10px; font-size:14px; display:none; }
+</style>
+</head>
+<body>
+<div id="gate">
+  <form id="f">
+    <strong>Plano de la casa</strong>
+    <input id="pw" type="password" autocomplete="current-password" placeholder="Contrasena" autofocus>
+    <button type="submit">Abrir</button>
+    <div id="err" role="alert"></div>
+  </form>
+</div>
+<div id="app">
+  <canvas id="c"></canvas>
+  <div id="bar"><button id="v3d">3D</button><button id="vtop">Cenital</button>
+    <button id="lw" aria-pressed="true">Paredes</button><button id="lf" aria-pressed="true">Suelos</button><button id="lz" aria-pressed="true">Zócalos</button><button id="lu" aria-pressed="true">Muebles</button><button id="lt" aria-pressed="true">Tech</button><button id="lm" aria-pressed="false">Medidas</button><button id="ls" aria-pressed="false">Salas</button></div>
+  <div id="ver" role="group" aria-label="Versión de la casa"></div>
+  <div id="verinfo"></div>
+  <div id="tip"></div>
+</div>
+<script src="vendor/three.min.js"></script>
+<script src="vendor/OrbitControls.js"></script>
+<script src="vendor/STLLoader.js"></script>
+<script src="viewer.js?v=18"></script>
+</body>
+</html>
