@@ -27,6 +27,17 @@ $('f').addEventListener('submit', async (e) => {
   }
 });
 
+// Contraseña en el fragmento (#k=...): no se envía al servidor ni en el Referer.
+// Se borra de la barra de direcciones y del historial al leerla.
+{
+  const k = new URLSearchParams(location.hash.slice(1)).get('k');
+  if (k) {
+    history.replaceState(null, '', location.pathname + location.search);
+    $('pw').value = k;
+    $('f').requestSubmit();
+  }
+}
+
 // ---- Escena ----
 function start(d) {
   const T = THREE;
